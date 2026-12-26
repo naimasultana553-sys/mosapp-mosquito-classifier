@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 server.log
 server.err.log
+vercel_login.log
+vercel_login.err.log

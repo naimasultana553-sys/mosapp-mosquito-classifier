@@ -21,8 +21,15 @@ python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
 Open `http://localhost:8000` on this PC. To test from a phone on the same Wi-Fi,
 open `http://<your-pc-ip>:8000`.
 
-The same server serves the frontend and the API. The prediction endpoint is
-`POST /predict`.
+The same server serves the frontend (`public/`) and the API. The prediction
+endpoint is `POST /predict`.
+
+## Deploy on Vercel
+
+The repo includes `app.py`, `vercel.json` (FastAPI preset), and `.vercelignore`.
+Import `naimasultana553-sys/mosapp-mosquito-classifier` in Vercel, or run
+`vercel` after logging in. Vercel serves `public/` from its CDN and runs the
+FastAPI `/health` and `/predict` endpoints as a Python function.
 
 ## Files used
 
@@ -41,7 +48,7 @@ rejection (`UNKNOWN / TRAP_DEBRIS`). When swapping in another model, make sure
 the config and preprocessing match how it was trained.
 
 The frontend uses plain CSS (no Tailwind CDN) and local specimen images in
-`frontend/assets/`, so it works offline. There is no fake phone status bar
+`public/assets/`, so it works offline. There is no fake phone status bar
 (clock, Wi-Fi, or battery icons) — the header only shows the real engine state.
 On screens **640px and wider** it fills the browser like a normal website;
 below that it keeps the phone-shaped frame and bottom tab bar for mobile.

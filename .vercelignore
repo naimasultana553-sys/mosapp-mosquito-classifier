@@ -1,0 +1,9 @@
+.git/
+__pycache__/
+*.py[cod]
+.venv/
+server.log
+server.err.log
+ui_design/
+stitch_mosquito_species_classification_web_app.zip
+mosquito_web_deploy_bundle/mosquito_litenet_best.pth

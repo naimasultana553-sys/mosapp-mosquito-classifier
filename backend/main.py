@@ -25,7 +25,7 @@ BUNDLE_DIR = BASE_DIR / "mosquito_web_deploy_bundle"
 CLASSES_PATH = BASE_DIR / "class_names (1).json"
 CONFIG_PATH = BASE_DIR / "model_config (1).json"
 BUNDLE_CONFIG_PATH = BUNDLE_DIR / "deploy_config.json"
-FRONTEND_DIR = BASE_DIR / "frontend"
+FRONTEND_DIR = BASE_DIR / "public"
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 ALLOWED_CONTENT_TYPES = {
@@ -256,5 +256,7 @@ async def predict(file: UploadFile = File(...)):
     return response
 
 
-# Static files are mounted after the API routes so /predict stays reachable.
-app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+# On Vercel the public/ directory is served by the platform CDN. Locally,
+# mount it after the API routes so /predict stays reachable.
+if not os.environ.get("VERCEL"):
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

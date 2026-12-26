@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MOSAPP - Mosquito Vector Identification System</title>
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+  <div class="device">
+    <!-- Main header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="logo-icon" aria-hidden="true">
+          <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M12 2v2m0 16v2m-8-10H2m20 0h-2m-3.5-6.5l-1.4 1.4m-7.2 7.2l-1.4 1.4m10 0l1.4 1.4M6.9 6.9l1.4 1.4M12 8a4 4 0 100 8 4 4 0 000-8z" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-line">
+            <span class="brand-name">MOSAPP</span>
+            <span class="version-pill">v2.4</span>
+          </div>
+          <div class="edge-line">
+            <span class="edge-dot" id="edgeDot"></span>
+            <span id="edgeLabel" data-i18n="edgeActive">Edge Active</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="en" type="button">EN</button>
+          <span class="lang-sep">/</span>
+          <button class="lang-btn" data-lang="bn" type="button">বা</button>
+        </div>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <svg class="moon-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+          <svg class="sun-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3l1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3l1.42-1.42"></path>
+          </svg>
+        </button>
+        <button class="profile-btn" type="button" aria-label="User Profile">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Screen switcher -->
+    <nav class="screen-switcher" aria-label="Screen Navigator">
+      <button class="screen-btn active" data-target="input-screen" data-i18n="navInput" type="button">Input</button>
+      <button class="screen-btn" data-target="results-screen" data-i18n="navConfidence" type="button">Confidence</button>
+      <button class="screen-btn" data-target="errors-screen" data-i18n="navIssues" type="button">Issues</button>
+      <button class="screen-btn" data-target="species-screen" data-i18n="navSpecies" type="button">Species &amp; Stats</button>
+    </nav>
+
+    <!-- Scrollable content -->
+    <main class="content">
+      <!-- VIEW 1: INPUT -->
+      <section class="view-panel active" id="input-screen">
+        <div class="screen-title">
+          <h1 data-i18n="selectInput">Select Input</h1>
+          <p data-i18n="selectInputSub">Choose an image source to identify</p>
+        </div>
+
+        <div class="action-grid">
+          <button class="action-card" data-mode="camera" type="button">
+            <span class="action-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span data-i18n="imgCapture">Image Capture</span>
+          </button>
+
+          <button class="action-card" data-mode="single" type="button">
+            <span class="action-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span data-i18n="singleImage">Single Image</span>
+          </button>
+
+          <button class="action-card" data-mode="multiple" type="button">
+            <span class="action-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span data-i18n="multipleImage">Multiple Image</span>
+          </button>
+
+          <button class="action-card" data-mode="file" type="button">
+            <span class="action-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <span data-i18n="fileUpload">Upload Folder</span>
+          </button>
+        </div>
+
+        <div class="selection-box" id="selectionBox" hidden>
+          <div class="preview-grid" id="previewGrid"></div>
+          <div class="selection-meta">
+            <span id="fileName">Selected image</span>
+            <button class="remove-btn" id="clearBtn" data-i18n="remove" type="button">Remove</button>
+          </div>
+          <button class="predict-btn" id="predictBtn" data-i18n="identify" type="button">Identify Species</button>
+        </div>
+
+        <p class="status" id="status" aria-live="polite">Checking model status...</p>
+
+        <div class="mini-banner">
+          <div class="left">
+            <span class="dot" id="bannerDot"></span>
+            <span id="bannerText">Checking engine...</span>
+          </div>
+          <span class="link" id="viewStatsLink" data-i18n="viewStats">View Model Stats</span>
+        </div>
+      </section>
+
+      <!-- VIEW 2: RESULTS -->
+      <section class="view-panel" id="results-screen">
+        <div class="results-head">
+          <h2 data-i18n="predictionTitle">Prediction Confidence Level</h2>
+          <span id="resultCount">0 identified</span>
+        </div>
+        <div id="resultCards" class="results-list"></div>
+        <button class="soft-btn" id="viewIssuesBtn" type="button">
+          <svg class="warn-icon" fill="currentColor" viewBox="0 0 20 20"><path clip-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" fill-rule="evenodd"></path></svg>
+          <span data-i18n="viewIssues">View Unidentified / Problematic Captures</span>
+        </button>
+      </section>
+
+      <!-- VIEW 3: ISSUES -->
+      <section class="view-panel" id="errors-screen">
+        <div class="results-head">
+          <h2 data-i18n="unidentified">Unidentified Images</h2>
+          <span class="count-pill" id="issueCount">0 items</span>
+        </div>
+        <div id="issueList" class="results-list"></div>
+      </section>
+
+      <!-- VIEW 4: SPECIES & STATS -->
+      <section class="view-panel" id="species-screen">
+        <article class="composition-card">
+          <div class="card-head">
+            <div>
+              <h2 data-i18n="speciesComposition">Species Composition</h2>
+              <p id="compositionSub">No images analyzed yet</p>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <div class="donut" id="donut">
+              <div class="donut-inner">
+                <span class="donut-label" data-i18n="total">TOTAL</span>
+                <span class="donut-total" id="donutTotal">0</span>
+                <span class="donut-sub" data-i18n="identifiedLabel">Identified</span>
+              </div>
+            </div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </article>
+
+        <article id="speciesDetail"></article>
+      </section>
+    </main>
+
+    <!-- Bottom tab bar -->
+    <footer class="tab-bar">
+      <div class="tabs">
+        <button class="tab active" id="tab-identify" data-target="input-screen" type="button">
+          <span class="tab-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <span data-i18n="tabIdentify">Identify</span>
+        </button>
+        <button class="tab" id="tab-history" data-target="results-screen" type="button">
+          <span class="tab-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <span data-i18n="tabHistory">History</span>
+        </button>
+        <button class="tab" id="tab-species" data-target="species-screen" type="button">
+          <span class="tab-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v1m6 11h2m-6 0h-4m0 0H4m8 0v6m-4-6V8a4 4 0 018 0v7M6 10l-2-2m14 0l-2 2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <span data-i18n="tabSpecies">Species</span>
+        </button>
+        <button class="tab" id="tab-stats" data-target="species-screen" type="button">
+          <span class="tab-icon"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+          <span data-i18n="tabStats">Stats</span>
+        </button>
+      </div>
+      <div class="home-indicator"></div>
+    </footer>
+
+    <!-- Live camera view for Image Capture -->
+    <div class="camera-modal" id="cameraModal" hidden>
+      <div class="camera-panel">
+        <div class="camera-head">
+          <h2 data-i18n="cameraTitle">Take a Picture</h2>
+          <button class="camera-close" id="cameraClose" type="button" aria-label="Close camera" data-i18n-aria="closeCamera">&times;</button>
+        </div>
+        <div class="camera-stage">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <div class="camera-message" id="cameraMessage" hidden></div>
+        </div>
+        <div class="camera-actions">
+          <button class="camera-btn" id="cameraCancel" type="button" data-i18n="cancel">Cancel</button>
+          <button class="camera-shutter" id="cameraShutter" type="button" aria-label="Take photo" data-i18n-aria="takePhoto">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+          <button class="camera-btn" id="cameraFallback" type="button" data-i18n="uploadInstead">Upload Instead</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="imageInput" class="file-input-hidden" accept=".jpg,.jpeg,.png,.webp,.bmp,image/*" multiple>
+  <input type="file" id="folderInput" class="file-input-hidden" accept=".jpg,.jpeg,.png,.webp,.bmp,image/*" webkitdirectory multiple>
+  <input type="file" id="cameraInput" class="file-input-hidden" accept="image/*" capture="environment">
+  <script src="app.js?v=13"></script>
+</body>
+</html>

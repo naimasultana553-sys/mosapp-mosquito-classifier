@@ -1,0 +1,260 @@
+{
+  "generated_utc": "2026-12-25T17:41:15.261261+00:00",
+  "data_audit_summary": {
+    "raw_candidates": 3000,
+    "corrupted_removed": 0,
+    "same_class_exact_dupes_removed": 1919,
+    "cross_class_exact_conflicts": 0,
+    "same_class_phash_near_dupes_removed": 35,
+    "cross_class_phash_conflicts": 11,
+    "cross_class_policy": "drop_ambiguous",
+    "phash_max_hamming_dist": 6,
+    "clean_unique_images": 1015,
+    "class_counts": {
+      "AEDES": 388,
+      "ANOPHELES": 592,
+      "CULEX": 35
+    }
+  },
+  "selected_model_variant": "fp32",
+  "selected_model_filename": "mosquito_litenet_fp32.onnx",
+  "selected_model_sha256": "76841c217649dc02947696a12b72f7a9749487ba5141bd47f8819846e8a2dae5",
+  "quality_gate_policy": {
+    "max_per_class_f1_drop_vs_fp32": 0.015,
+    "decision_note": "INT8 REJECTED or unavailable (per-class F1 drop exceeded 1.5% tolerance). Automatically fell back to verified FP32 baseline."
+  },
+  "verification_gate_checks": {
+    "single_file_onnx_verified": true,
+    "pytorch_checkpoint_present": true,
+    "selected_model_passed_f1_gate": true,
+    "ood_noise_reject_ge_90pct": true,
+    "real_test_accept_ge_90pct": true,
+    "all_classes_spot_checked": true
+  },
+  "all_gates_passed": true,
+  "quantization_benchmark": {
+    "fp32": {
+      "description": "Clean FP32 Baseline",
+      "filename": "mosquito_litenet_fp32.onnx",
+      "size_mb": 7.498,
+      "latency_ms": 15.36,
+      "test_acc": 0.9739,
+      "test_macro_f1": 0.9812,
+      "per_class": {
+        "AEDES": {
+          "accuracy": 0.9661,
+          "precision": 0.9661,
+          "recall": 0.9661,
+          "f1": 0.9661,
+          "support": 59
+        },
+        "ANOPHELES": {
+          "accuracy": 0.9775,
+          "precision": 0.9775,
+          "recall": 0.9775,
+          "f1": 0.9775,
+          "support": 89
+        },
+        "CULEX": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        }
+      },
+      "per_class_f1_drop_vs_fp32": {
+        "AEDES": 0.0,
+        "ANOPHELES": 0.0,
+        "CULEX": 0.0
+      },
+      "max_per_class_f1_drop": 0.0,
+      "passed_quality_gate": true
+    },
+    "int8_static_qdq": {
+      "description": "Static INT8 QDQ (MinMax, Protected)",
+      "filename": "mosquito_litenet_int8_static_qdq.onnx",
+      "size_mb": 2.39,
+      "latency_ms": 20.04,
+      "test_acc": 0.9608,
+      "test_macro_f1": 0.9716,
+      "per_class": {
+        "AEDES": {
+          "accuracy": 0.9322,
+          "precision": 0.9649,
+          "recall": 0.9322,
+          "f1": 0.9483,
+          "support": 59
+        },
+        "ANOPHELES": {
+          "accuracy": 0.9775,
+          "precision": 0.956,
+          "recall": 0.9775,
+          "f1": 0.9667,
+          "support": 89
+        },
+        "CULEX": {
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        }
+      },
+      "per_class_f1_drop_vs_fp32": {
+        "AEDES": 0.0178,
+        "ANOPHELES": 0.0108,
+        "CULEX": 0.0
+      },
+      "max_per_class_f1_drop": 0.0178,
+      "passed_quality_gate": false
+    },
+    "int8_dynamic": {
+      "description": "Dynamic / Weight-Only INT8",
+      "filename": "mosquito_litenet_int8_dynamic.onnx",
+      "size_mb": 2.176,
+      "latency_ms": 171.96,
+      "test_acc": 0.9085,
+      "test_macro_f1": 0.9039,
+      "per_class": {
+        "AEDES": {
+          "accuracy": 0.7797,
+          "precision": 1.0,
+          "recall": 0.7797,
+          "f1": 0.8762,
+          "support": 59
+        },
+        "ANOPHELES": {
+          "accuracy": 0.9888,
+          "precision": 0.8713,
+          "recall": 0.9888,
+          "f1": 0.9263,
+          "support": 89
+        },
+        "CULEX": {
+          "accuracy": 1.0,
+          "precision": 0.8333,
+          "recall": 1.0,
+          "f1": 0.9091,
+          "support": 5
+        }
+      },
+      "per_class_f1_drop_vs_fp32": {
+        "AEDES": 0.0899,
+        "ANOPHELES": 0.0512,
+        "CULEX": 0.0909
+      },
+      "max_per_class_f1_drop": 0.0909,
+      "passed_quality_gate": false
+    }
+  },
+  "post_export_calibration": {
+    "temperature": 0.374437,
+    "val_ece_before": 0.0947,
+    "val_ece_after": 0.0127,
+    "ood_params": {
+      "method": "energy_and_max_logit",
+      "energy_formula": "-logsumexp(raw_logits)",
+      "energy_threshold": -1.644565,
+      "max_logit_threshold": 1.30518,
+      "reject_rule": "energy > energy_threshold || max_logit < max_logit_threshold",
+      "reject_label": "UNKNOWN / TRAP_DEBRIS",
+      "calibration_stats": {
+        "val_id_accept_rate": 0.9671,
+        "ood_cal_reject_rate": 0.5714,
+        "auroc_energy": 0.8615,
+        "auroc_max_logit": 0.8663,
+        "auroc_softmax_entropy": 0.8814,
+        "auroc_mahalanobis_pytorch_diag": 0.9977
+      }
+    }
+  },
+  "ood_and_noise_smoke_test": {
+    "full_test_in_distribution_accept_rate": 0.9477,
+    "per_class_test_accept_rate": {
+      "AEDES": {
+        "test_samples": 59,
+        "accepted_in_distribution_rate": 0.9492
+      },
+      "ANOPHELES": {
+        "test_samples": 89,
+        "accepted_in_distribution_rate": 0.9775
+      },
+      "CULEX": {
+        "test_samples": 5,
+        "accepted_in_distribution_rate": 0.4
+      }
+    },
+    "real_sample_spot_checks": [
+      {
+        "true_class": "AEDES",
+        "file": "test_00000.png",
+        "prediction": "AEDES",
+        "top_species": "AEDES",
+        "confidence": 1.0,
+        "energy_score": -3.9158,
+        "max_logit": 3.901,
+        "normalized_entropy": 0.0001,
+        "ood_rejected": false,
+        "probabilities": {
+          "AEDES": 1.0,
+          "ANOPHELES": 0.0,
+          "CULEX": 0.0
+        },
+        "passed": true
+      },
+      {
+        "true_class": "ANOPHELES",
+        "file": "test_00002.png",
+        "prediction": "ANOPHELES",
+        "top_species": "ANOPHELES",
+        "confidence": 0.9917,
+        "energy_score": -1.7612,
+        "max_logit": 1.5391,
+        "normalized_entropy": 0.0479,
+        "ood_rejected": false,
+        "probabilities": {
+          "AEDES": 0.0021,
+          "ANOPHELES": 0.9917,
+          "CULEX": 0.0062
+        },
+        "passed": true
+      },
+      {
+        "true_class": "CULEX",
+        "file": "test_00014.png",
+        "prediction": "CULEX",
+        "top_species": "CULEX",
+        "confidence": 0.9988,
+        "energy_score": -2.014,
+        "max_logit": 1.8986,
+        "normalized_entropy": 0.0094,
+        "ood_rejected": false,
+        "probabilities": {
+          "AEDES": 0.0009,
+          "ANOPHELES": 0.0003,
+          "CULEX": 0.9988
+        },
+        "passed": true
+      }
+    ],
+    "unseen_synthetic_noise_reject_rate": 1.0,
+    "unseen_synthetic_noise_sample_0": {
+      "sample": "unseen_random_noise_00",
+      "prediction": "UNKNOWN / TRAP_DEBRIS",
+      "top_species": "CULEX",
+      "confidence": 0.5546,
+      "energy_score": -1.4558,
+      "max_logit": 0.6494,
+      "normalized_entropy": 0.7305,
+      "ood_rejected": true,
+      "probabilities": {
+        "AEDES": 0.4133,
+        "ANOPHELES": 0.0321,
+        "CULEX": 0.5546
+      },
+      "passed": true
+    },
+    "smoke_test_passed": true
+  }
+}
